@@ -13,29 +13,24 @@ class Solution {
 public:
 Node* flatdll(Node* head)
 {
-    if(!head) return nullptr; //base conditon
-    Node* root = flatdll(head->child); //trust kiya ki recursion ma chod dega
-    head->child = nullptr; //fixes the child 
-    Node* right = head->next; //trust kiya ki recusion right side bhi handle karega
-    if(right) right = flatdll(right); // trust
-    if(root) 
-    {   
-        Node* tail = root;
-        while(tail->next != nullptr) tail = tail->next;
-        if(head->next)
+    if(!head) return NULL;
+    Node* child = flatdll(head->child);
+    head->child = nullptr;
+    Node* right = flatdll(head->next);
+    if(child)
+    {
+        Node* tail = child;
+        while(tail->next) tail = tail->next;
+        if(right)
         {
-            head->next->prev = tail;
-            tail->next = head->next;
-            head->next = root;
-            root->prev = head;
+            tail->next = right;
+            right->prev = tail;
         }
-        else
-        {
-            head->next = root;
-            root->prev = head;
-        }
+        head->next = child;
+        child->prev = head;
     }
     return head;
+    
 }
     Node* flatten(Node* head) {
         head = flatdll(head);
