@@ -15,9 +15,11 @@ int fxn(TreeNode* root)
 {
     if(!root) return 0;
     else if(root->right == nullptr && root->left == nullptr) return 1;
-    if(!root->left && root->right)return 1 + fxn(root->right);
-    else if(root->left && !root->right)return 1 + fxn(root->left);
-    return 1 + min(fxn(root->left),fxn(root->right));
+    TreeNode* lt = root->left;
+    TreeNode* rt = root->right;
+    if(lt && rt) return 1 + min(fxn(rt), fxn(lt));
+    else if(!lt) return 1 + fxn(rt);
+    return 1 + fxn(lt);
 
 }
     int minDepth(TreeNode* root) {
