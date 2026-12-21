@@ -20,13 +20,14 @@ public:
         {
             int n = q.size();
             vector <int> v;
-            for(int i = 0; i<n; i++)
+            while(n--)
             {
-                TreeNode* nod = q.front();
+                TreeNode* x = q.front(); 
+                if(x->left) q.push(x->left);
+                if(x->right) q.push(x->right);
+                v.emplace_back(q.front()->val);
                 q.pop();
-                v.emplace_back(nod->val);
-                if(nod->left) q.push(nod->left);
-                if(nod->right) q.push(nod->right);
+
             }
             ans.emplace_back(v);
         }
