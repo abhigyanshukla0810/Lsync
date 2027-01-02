@@ -7,7 +7,7 @@ public:
         for(int i = 0; i<n; i++)
         {
             low = i+1;
-            mid = n-1;
+            high = n-1;
             while(low <= high)
             {
                 mid = low + (high - low)/2;
